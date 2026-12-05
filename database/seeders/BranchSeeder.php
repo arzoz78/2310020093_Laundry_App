@@ -24,6 +24,13 @@ class BranchSeeder extends Seeder
                 'address' => 'Jl. Contoh No. 2, Samarinda',
                 'timezone' => 'Asia/Makassar',
             ],
+            [
+                'code' => 'PNK',
+                'name' => 'Cabang Pontianak',
+                'phone' => '0561-333333',
+                'address' => 'Jl. Contoh No. 3, Pontianak',
+                'timezone' => 'Asia/Pontianak',
+            ],
         ];
 
         foreach ($branches as $branch) {

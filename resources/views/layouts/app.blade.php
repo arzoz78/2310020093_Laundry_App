@@ -19,12 +19,33 @@
                    class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('dashboard') ? 'bg-slate-700' : '' }}">
                     Dashboard
                 </a>
+
+                <div class="px-3 pt-4 pb-1 text-xs uppercase tracking-wide text-slate-400">
+                    Master Data
+                </div>
+                <a href="{{ route('customers.index') }}"
+                   class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('customers.*') ? 'bg-slate-700' : '' }}">
+                    Pelanggan
+                </a>
+                <a href="{{ route('services.index') }}"
+                   class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('services.*') ? 'bg-slate-700' : '' }}">
+                    Layanan
+                </a>
+                <a href="{{ route('branch-prices.index') }}"
+                   class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('branch-prices.*') ? 'bg-slate-700' : '' }}">
+                    Harga Cabang
+                </a>
+                <a href="{{ route('payment-methods.index') }}"
+                   class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('payment-methods.*') ? 'bg-slate-700' : '' }}">
+                    Metode Bayar
+                </a>
+
                 {{-- Menu modul berikutnya ditambahkan di pertemuan selanjutnya --}}
                 <div class="px-3 pt-4 pb-1 text-xs uppercase tracking-wide text-slate-400">
                     Modul Berikutnya
                 </div>
                 <span class="block px-3 py-2 text-slate-500 text-xs">
-                    Kasir & Order, Produksi, Pembayaran, Pelanggan, Laporan
+                    Kasir & Order, Produksi, Pembayaran, Laporan
                 </span>
             </nav>
         </aside>

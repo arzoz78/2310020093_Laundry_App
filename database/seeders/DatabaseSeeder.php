@@ -12,6 +12,9 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             BranchSeeder::class,
             UserSeeder::class,
+            ServiceSeeder::class,
+            PaymentMethodSeeder::class,
+            CustomerSeeder::class,
         ]);
     }
 }
