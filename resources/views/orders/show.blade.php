@@ -7,6 +7,12 @@
         <div class="flex items-center justify-between">
             <h1 class="text-2xl font-bold text-gray-800">Detail Order</h1>
             <div class="space-x-2">
+                @if($order->payment_status !== 'paid')
+                    <a href="{{ route('payments.create', $order) }}"
+                       class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                        💰 Bayar
+                    </a>
+                @endif
                 <a href="{{ route('orders.print', $order) }}" target="_blank"
                    class="px-4 py-2 bg-slate-800 text-white rounded hover:bg-slate-700">
                     🖨 Cetak Nota
@@ -92,5 +98,34 @@
                 <div>{{ $order->notes }}</div>
             </div>
         @endif
+
+        {{-- Riwayat pembayaran --}}
+        <div class="bg-white rounded-lg shadow overflow-x-auto">
+            <div class="px-4 py-2 font-semibold text-gray-700 border-b">Riwayat Pembayaran</div>
+            <table class="min-w-full divide-y divide-gray-200 text-sm">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-4 py-2 text-left">No. Pembayaran</th>
+                        <th class="px-4 py-2 text-right">Nominal</th>
+                        <th class="px-4 py-2 text-left">Metode</th>
+                        <th class="px-4 py-2 text-left">Waktu</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @forelse($order->payments as $payment)
+                        <tr>
+                            <td class="px-4 py-2 font-mono">{{ $payment->payment_number }}</td>
+                            <td class="px-4 py-2 text-right">Rp {{ number_format($payment->amount, 0, ',', '.') }}</td>
+                            <td class="px-4 py-2">{{ $payment->method->name ?? '-' }}</td>
+                            <td class="px-4 py-2">{{ $payment->paid_at->format('d/m/Y H:i') }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="px-4 py-4 text-center text-gray-400">Belum ada pembayaran.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 @endsection

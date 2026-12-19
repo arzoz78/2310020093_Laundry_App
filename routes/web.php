@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\BranchServicePriceController;
+use App\Http\Controllers\CashSessionController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\ServiceController;
@@ -38,6 +40,16 @@ Route::middleware(['auth', 'branch.active'])->group(function () {
     Route::post('/production/{item}/status', [ProductionController::class, 'updateStatus'])->name('production.update-status');
     Route::get('/production/qc', [ProductionController::class, 'qc'])->name('production.qc');
     Route::post('/production/{order}/complete', [ProductionController::class, 'complete'])->name('production.complete');
+
+    // Pembayaran
+    Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
+    Route::get('/payments/{order}', [PaymentController::class, 'create'])->name('payments.create');
+    Route::post('/payments/{order}', [PaymentController::class, 'store'])->name('payments.store');
+
+    // Sesi Kas
+    Route::get('/cash-sessions', [CashSessionController::class, 'index'])->name('cash-sessions.index');
+    Route::post('/cash-sessions/open', [CashSessionController::class, 'open'])->name('cash-sessions.open');
+    Route::post('/cash-sessions/{session}/close', [CashSessionController::class, 'close'])->name('cash-sessions.close');
 });
 
 require __DIR__.'/auth.php';

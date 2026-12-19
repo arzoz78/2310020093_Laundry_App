@@ -35,6 +35,16 @@
                     QC & Penyerahan
                 </a>
 
+                <a href="{{ route('payments.index') }}"
+                   class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('payments.*') ? 'bg-slate-700' : '' }}">
+                    Pembayaran
+                </a>
+
+                <a href="{{ route('cash-sessions.index') }}"
+                   class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('cash-sessions.*') ? 'bg-slate-700' : '' }}">
+                    Sesi Kas
+                </a>
+
                 <div class="px-3 pt-4 pb-1 text-xs uppercase tracking-wide text-slate-400">
                     Master Data
                 </div>
