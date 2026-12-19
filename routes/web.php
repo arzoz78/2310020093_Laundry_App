@@ -3,6 +3,7 @@
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\BranchServicePriceController;
 use App\Http\Controllers\CashSessionController;
+use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
@@ -55,6 +56,11 @@ Route::middleware(['auth', 'branch.active'])->group(function () {
     // Laporan
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/reports/export', [ReportController::class, 'export'])->name('reports.export');
+
+    // Komplain
+    Route::get('/complaints', [ComplaintController::class, 'index'])->name('complaints.index');
+    Route::get('/complaints/{order}', [ComplaintController::class, 'create'])->name('complaints.create');
+    Route::post('/complaints/{order}', [ComplaintController::class, 'store'])->name('complaints.store');
 });
 
 require __DIR__.'/auth.php';

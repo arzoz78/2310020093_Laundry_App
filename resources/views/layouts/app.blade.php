@@ -50,6 +50,11 @@
                     Laporan
                 </a>
 
+                <a href="{{ route('complaints.index') }}"
+                   class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('complaints.*') ? 'bg-slate-700' : '' }}">
+                    Komplain
+                </a>
+
                 <div class="px-3 pt-4 pb-1 text-xs uppercase tracking-wide text-slate-400">
                     Master Data
                 </div>
