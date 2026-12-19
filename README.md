@@ -1,58 +1,100 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🧺 Aplikasi Laundry — Multi Cabang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Praktikum Web 2026** — Implementasi aplikasi manajemen laundry multi-cabang berbasis **Laravel 13**.
 
-## About Laravel
+Repository ini merupakan hasil pengerjaan modul *Praktek Laundry* (Pertemuan 1–8), mencakup autentikasi & role, master data, order/POS, produksi, pembayaran, laporan, keamanan, hingga dokumentasi & UAT.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚀 Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Komponen | Teknologi |
+|---|---|
+| Framework | Laravel 13.44 |
+| Bahasa | PHP 8.3 |
+| Database | MySQL |
+| Frontend | Blade + Tailwind CSS |
+| Auth | Laravel Breeze |
+| Testing | PHPUnit (57 test) |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ✨ Fitur Utama
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Autentikasi & Role** — Owner, Keuangan, Admin Cabang, Kasir, Operator
+- **Multi-Cabang** — Branch scope (data tiap cabang terisolasi, owner bisa konsolidasi)
+- **Master Data** — Pelanggan, layanan, harga khusus per cabang, metode bayar
+- **Order / POS** — Form multi-item, snapshot harga, nomor nota otomatis, cetak nota thermal 58mm
+- **Produksi & QC** — Status item (diterima → siap diambil), riwayat status, penyerahan
+- **Pembayaran** — DP & pelunasan, status bayar, idempotency key, sesi kas (buka/tutup)
+- **Laporan & Dashboard** — Dashboard cabang & owner, laporan harian/per layanan/per metode/piutang, ekspor CSV
+- **Keamanan** — Audit log, Policy/Gate, komplain dengan validasi upload
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## 📊 Progres Modul
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| # | Pertemuan | Status |
+|---|---|---|
+| 1 | Auth, Cabang, Branch Scope | ✅ |
+| 2 | Master Data | ✅ |
+| 3 | Order/POS & Cetak Nota | ✅ |
+| 4 | Produksi, Status Item, QC | ✅ |
+| 5 | Pembayaran, DP, Sesi Kas | ✅ |
+| 6 | Laporan & Dashboard | ✅ |
+| 7 | Keamanan, Audit, Komplain | ✅ |
+| 8 | Deployment, UAT, Dokumentasi | ✅ |
+
+---
+
+## 🛠️ Cara Menjalankan
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone repository
+git clone https://github.com/arzoz78/2310020093_Laundry_App.git
+cd 2310020093_Laundry_App
 
-php artisan boost:install
+# 2. Install dependency
+composer install
+npm install && npm run build
+
+# 3. Salin file environment
+cp .env.example .env
+php artisan key:generate
+
+# 4. Sesuaikan konfigurasi database di .env, lalu migrasi + seed
+php artisan migrate --seed
+php artisan storage:link
+
+# 5. Jalankan server
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 📁 Dokumentasi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Dokumen lengkap tersedia di folder [`docs/`](docs/):
 
-## Code of Conduct
+- [`ERD.md`](docs/ERD.md) — Diagram relasi database
+- [`MANUAL.md`](docs/MANUAL.md) — Daftar user demo & panduan penggunaan
+- [`BUG.md`](docs/BUG.md) — Daftar bug & status
+- [`pertemuan-01 s/d 08.md`](docs/) — Catatan pengerjaan tiap pertemuan
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## ✅ Pengujian
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Jalankan seluruh test suite:
 
-## License
+```bash
+php artisan test
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> **57 test lulus** — mencakup autentikasi, branch scope, order, produksi, pembayaran, laporan, dan keamanan.
+
+---
+
+## 👤 Author
+
+**Akbar** — NIM 2310020093
