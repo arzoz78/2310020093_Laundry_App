@@ -11,7 +11,7 @@ class ComplaintController extends Controller
     // Daftar komplain
     public function index()
     {
-        $branchId = session('branch_id');
+        $branchId = session('active_branch_id');
 
         $complaints = Complaint::whereHas('order', function ($q) use ($branchId) {
                 $q->where('branch_id', $branchId);
@@ -26,7 +26,7 @@ class ComplaintController extends Controller
     // Form komplain untuk order
     public function create(Order $order)
     {
-        abort_unless($order->branch_id == session('branch_id'), 403);
+        abort_unless($order->branch_id == session('active_branch_id'), 403);
 
         return view('complaints.create', ['order' => $order]);
     }
@@ -34,7 +34,7 @@ class ComplaintController extends Controller
     // Simpan komplain (foto opsional, private storage)
     public function store(Request $request, Order $order)
     {
-        abort_unless($order->branch_id == session('branch_id'), 403);
+        abort_unless($order->branch_id == session('active_branch_id'), 403);
 
         $data = $request->validate([
             'description' => 'required|string',

@@ -20,7 +20,7 @@ class OrderController extends Controller
     // Daftar order cabang aktif
     public function index(Request $request)
     {
-        $branchId = session('branch_id');
+        $branchId = session('active_branch_id');
 
         $orders = Order::where('branch_id', $branchId)
             ->with('customer')
@@ -43,20 +43,28 @@ class OrderController extends Controller
     // Form order baru
     public function create()
     {
-        $customers = Customer::where('is_active', true)->orderBy('name')->get();
-        // Layanan aktif + harga per layanan di cabang ini
-        $services = Service::where('is_active', true)->with('category')->get()->map(function ($s) {
-            $s->current_price = $this->pricing->priceFor(session('branch_id'), $s->id);
-            return $s;
-        });
+        $branchId = session('active_branch_id');
+        abort_if(!$branchId, 403, 'Cabang aktif belum ditentukan.');
 
-        return view('orders.create', compact('customers', 'services'));
+        $customers = Customer::where('is_active', true)->orderBy('name')->get();
+        // Layanan aktif + harga per layanan di cabang ini (disiapkan jadi array untuk JS)
+        $servicesData = Service::where('is_active', true)->with('category')->get()
+            ->map(function ($s) use ($branchId) {
+                return [
+                    'id' => $s->id,
+                    'name' => $s->name,
+                    'unit' => $s->unit,
+                    'price' => $this->pricing->priceFor((int) $branchId, $s->id),
+                ];
+            })->values()->all();
+
+        return view('orders.create', compact('customers', 'servicesData'));
     }
 
     // Simpan order + item dalam transaction
     public function store(Request $request)
     {
-        $branchId = session('branch_id');
+        $branchId = session('active_branch_id');
 
         $data = $request->validate([
             'customer_id' => 'required|exists:customers,id',
@@ -151,6 +159,6 @@ class OrderController extends Controller
     // Pastikan order milik cabang aktif
     private function authorizeBranch(Order $order): void
     {
-        abort_unless($order->branch_id == session('branch_id'), 403);
+        abort_unless($order->branch_id == session('active_branch_id'), 403);
     }
 }

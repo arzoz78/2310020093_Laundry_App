@@ -14,7 +14,7 @@ class ProductionController extends Controller
     // Antrean produksi per cabang, filter status & tanggal
     public function index(Request $request)
     {
-        $branchId = session('branch_id');
+        $branchId = session('active_branch_id');
 
         $items = OrderItem::whereHas('order', function ($q) use ($branchId) {
                 $q->where('branch_id', $branchId);
@@ -45,7 +45,7 @@ class ProductionController extends Controller
         ]);
 
         // Pastikan item milik cabang aktif
-        abort_unless($item->order->branch_id == session('branch_id'), 403);
+        abort_unless($item->order->branch_id == session('active_branch_id'), 403);
 
         $this->production->changeItemStatus($item, $data['status'], $data['note'] ?? null, auth()->id());
 
@@ -55,7 +55,7 @@ class ProductionController extends Controller
     // Halaman QC: order yang semua item ready
     public function qc(Request $request)
     {
-        $branchId = session('branch_id');
+        $branchId = session('active_branch_id');
 
         $orders = Order::where('branch_id', $branchId)
             ->where('status', 'ready')
@@ -69,7 +69,7 @@ class ProductionController extends Controller
     // Penyerahan order -> completed
     public function complete(Order $order)
     {
-        abort_unless($order->branch_id == session('branch_id'), 403);
+        abort_unless($order->branch_id == session('active_branch_id'), 403);
 
         $this->production->completeOrder($order);
 

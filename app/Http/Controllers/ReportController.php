@@ -13,7 +13,7 @@ class ReportController extends Controller
     public function dashboard()
     {
         $user = auth()->user();
-        $branchId = session('branch_id');
+        $branchId = session('active_branch_id');
 
         if ($user->isOwner()) {
             $data = $this->report->ownerDashboard();

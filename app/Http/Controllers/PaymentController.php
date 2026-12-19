@@ -15,7 +15,7 @@ class PaymentController extends Controller
     // Daftar pembayaran (filter tanggal)
     public function index(Request $request)
     {
-        $branchId = session('branch_id');
+        $branchId = session('active_branch_id');
 
         $payments = Payment::where('branch_id', $branchId)
             ->with(['order.customer', 'method', 'receiver'])
@@ -32,7 +32,7 @@ class PaymentController extends Controller
     // Form pembayaran untuk order tertentu
     public function create(Order $order)
     {
-        abort_unless($order->branch_id == session('branch_id'), 403);
+        abort_unless($order->branch_id == session('active_branch_id'), 403);
 
         $order->load('customer', 'items');
         $methods = PaymentMethod::where('is_active', true)->get();
@@ -50,7 +50,7 @@ class PaymentController extends Controller
     // Simpan pembayaran (DP / pelunasan)
     public function store(Request $request, Order $order)
     {
-        abort_unless($order->branch_id == session('branch_id'), 403);
+        abort_unless($order->branch_id == session('active_branch_id'), 403);
 
         $data = $request->validate([
             'amount' => 'required|numeric|min:1',

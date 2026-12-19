@@ -11,7 +11,7 @@ class CashSessionController extends Controller
     // Daftar sesi kas cabang
     public function index()
     {
-        $branchId = session('branch_id');
+        $branchId = session('active_branch_id');
 
         $sessions = CashSession::where('branch_id', $branchId)
             ->with('kasir')
@@ -29,7 +29,7 @@ class CashSessionController extends Controller
         ]);
 
         CashSession::create([
-            'branch_id' => session('branch_id'),
+            'branch_id' => session('active_branch_id'),
             'kasir_id' => auth()->id(),
             'buka' => now(),
             'kas_awal' => $data['kas_awal'],

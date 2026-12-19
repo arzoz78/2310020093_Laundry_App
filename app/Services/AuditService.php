@@ -18,7 +18,7 @@ class AuditService
     ): AuditLog {
         return AuditLog::create([
             'user_id'      => auth()->id(),
-            'branch_id'    => session('branch_id'),
+            'branch_id'    => session('active_branch_id'),
             'action'       => $action,
             'subject_type' => $subjectType,
             'subject_id'   => $subjectId,
