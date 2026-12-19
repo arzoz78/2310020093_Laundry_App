@@ -6,6 +6,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentMethodController;
+use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,6 +32,12 @@ Route::middleware(['auth', 'branch.active'])->group(function () {
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::get('/orders/{order}/print', [OrderController::class, 'print'])->name('orders.print');
+
+    // Produksi / QC
+    Route::get('/production', [ProductionController::class, 'index'])->name('production.index');
+    Route::post('/production/{item}/status', [ProductionController::class, 'updateStatus'])->name('production.update-status');
+    Route::get('/production/qc', [ProductionController::class, 'qc'])->name('production.qc');
+    Route::post('/production/{order}/complete', [ProductionController::class, 'complete'])->name('production.complete');
 });
 
 require __DIR__.'/auth.php';
